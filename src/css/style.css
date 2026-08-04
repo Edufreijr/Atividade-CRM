@@ -1,0 +1,529 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f2ff;
+    color: #333;
+    min-height: 100vh;
+}
+
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+.navbar {
+    width: 220px;
+    min-height: 100vh;
+    background: #5120b5;
+    color: white;
+    padding: 20px;
+    position: fixed;
+    left: 0;
+    top: 0;
+}
+
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 40px;
+}
+
+
+.menu {
+    list-style: none;
+}
+
+
+.menu li {
+    margin-bottom: 25px;
+}
+
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 17px;
+    transition: .3s;
+}
+
+
+.menu a:hover {
+    color: #d8b8ff;
+}
+
+
+.content {
+    margin-left: 220px;
+    width: calc(100% - 220px);
+    min-height: 100vh;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+
+.page-content {
+    flex: 1;
+}
+
+
+.header {
+    background: #702ee6;
+    color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+
+.header h1 {
+    font-size: 32px;
+}
+
+
+.banner {
+    background: linear-gradient(
+        135deg,
+        #873df5,
+        #702ee6
+    );
+    color: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+
+.banner h2 {
+    margin-bottom: 8px;
+}
+
+
+.pagina {
+    padding: 20px 0;
+}
+
+
+.cards,
+.cards-dashboard,
+.cards-relatorios {
+    display: grid;
+    gap: 20px;
+    width: 100%;
+}
+
+
+.cards {
+    grid-template-columns: repeat(3, minmax(220px, 1fr));
+}
+
+
+.cards-dashboard {
+    grid-template-columns: repeat(4, minmax(180px, 1fr));
+    margin-top: 30px;
+}
+
+
+.cards-relatorios {
+    grid-template-columns: repeat(3, minmax(220px, 1fr));
+    margin-top: 20px;
+}
+
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,.08);
+}
+
+
+.card h3 {
+    color: #666;
+    margin-bottom: 15px;
+}
+
+
+.card p,
+.card span {
+    font-size: 28px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+button {
+    background: #702ee6;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+
+button:hover {
+    background: #5120b5;
+}
+
+
+.btn-editar,
+.btn-excluir {
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: white;
+    margin-right: 5px;
+}
+
+
+.btn-editar {
+    background: #2563eb;
+}
+
+
+.btn-excluir {
+    background: #dc2626;
+}
+
+
+.btn-editar:hover,
+.btn-excluir:hover {
+    opacity: .8;
+}
+
+
+.tabela-container {
+    margin-top: 25px;
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 12px;
+}
+
+
+table {
+    width: 100%;
+    background: white;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+
+th {
+    background: #702ee6;
+    color: white;
+    padding: 15px;
+    text-align: left;
+}
+
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+
+tr:hover {
+    background: #f7f3ff;
+}
+
+
+.grafico {
+    margin-top: 20px;
+}
+
+
+.barra-container {
+    margin-bottom: 15px;
+}
+
+
+.barra-container span {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+
+.barra {
+    width: 100%;
+    height: 30px;
+    background: #e5e7eb;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+
+.barra-preenchida {
+    height: 100%;
+    background: #2563eb;
+    color: white;
+    display: flex;
+    align-items: center;
+    padding-left: 10px;
+    border-radius: 8px;
+    transition: .3s;
+}
+
+
+.footer {
+    width: 100%;
+    background: #5120b5;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+
+.status {
+    background: #2563eb;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+
+.formulario {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 600px;
+    box-shadow: 0 5px 15px rgba(0,0,0,.08);
+}
+
+
+.formulario label {
+    display: block;
+    margin-bottom: 8px;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+
+.formulario input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+
+.formulario button {
+    margin-top: 25px;
+}
+
+
+.acoes {
+    margin: 20px 0;
+}
+
+
+@media (max-width: 1100px) {
+
+    .cards-dashboard {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+
+    .cards-relatorios {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+@media (max-width: 800px) {
+
+    .navbar {
+        width: 100%;
+        height: auto;
+        min-height: auto;
+        position: relative;
+    }
+
+
+    .app {
+        flex-direction: column;
+    }
+
+
+    .content {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px;
+    }
+
+
+    .logo {
+        margin-bottom: 20px;
+    }
+
+
+    .menu {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+
+    .menu li {
+        margin-bottom: 0;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    body {
+        overflow-x: hidden;
+    }
+
+
+    .content {
+        padding: 15px;
+    }
+
+
+    .header {
+        padding: 20px;
+    }
+
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+
+    .banner {
+        padding: 20px;
+    }
+
+
+    .banner h2 {
+        font-size: 20px;
+    }
+
+
+    .cards,
+    .cards-dashboard,
+    .cards-relatorios {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+
+    .card {
+        padding: 20px;
+    }
+
+
+    .card p,
+    .card span {
+        font-size: 24px;
+    }
+
+
+    .menu {
+        flex-direction: column;
+    }
+
+
+    .menu li {
+        width: 100%;
+    }
+
+
+    .menu a {
+        display: block;
+        padding: 8px 0;
+    }
+
+
+    .formulario {
+        padding: 20px;
+    }
+
+
+    .tabela-container {
+        margin-left: 0;
+    }
+
+
+    table {
+        min-width: 700px;
+    }
+
+
+    th,
+    td {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+
+    button {
+        width: 100%;
+    }
+
+
+    .btn-editar,
+    .btn-excluir {
+        width: auto;
+        margin-bottom: 5px;
+    }
+
+
+    .footer {
+        font-size: 14px;
+    }
+
+}
+
+
+@media (max-width: 400px) {
+
+    .content {
+        padding: 10px;
+    }
+
+
+    .header h1 {
+        font-size: 20px;
+    }
+
+
+    .card {
+        padding: 15px;
+    }
+
+
+    .card p,
+    .card span {
+        font-size: 20px;
+    }
+
+
+    .formulario input {
+        font-size: 14px;
+    }
+
+}
